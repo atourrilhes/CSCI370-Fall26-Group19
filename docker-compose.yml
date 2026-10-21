@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  sql-database:
+    image: ://microsoft.com
+    container_name: team_sql_project
+    ports:
+      - "1433:1433"
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=YourStrongPassword123!
+    volumes:
+      - sql_data:/var/opt/mssql
+      - ./init-scripts:/docker-entrypoint-initdb.d # Optional: for initial schema/data scripts
+
+volumes:
+  sql_data:
