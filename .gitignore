@@ -1,0 +1,9 @@
+.env
+*.sqlpass
+*.dump
+*.backup
+*.tar
+pgdata/
+.DS_Store
+Thumbs.db
+.vscode/
