@@ -1,0 +1,652 @@
+SET
+ player_name | team_code | passing_yards 
+-------------+-----------+---------------
+ Caleb Stone | BUF       |           356
+ Noah Carter | BAL       |           342
+ Evan Brooks | PHI       |           334
+ Evan Brooks | PHI       |           325
+ Caleb Stone | BUF       |           321
+ Noah Carter | BAL       |           317
+ Marcus Reed | KC        |           316
+ Evan Brooks | PHI       |           315
+ Caleb Stone | BUF       |           300
+ Noah Carter | BAL       |           297
+ Marcus Reed | KC        |           282
+ Noah Carter | BAL       |           282
+ Evan Brooks | PHI       |           251
+ Evan Brooks | PHI       |           247
+ Caleb Stone | BUF       |           241
+ Caleb Stone | BUF       |           240
+ Marcus Reed | KC        |           238
+ Noah Carter | BAL       |           230
+ Noah Carter | BAL       |           228
+ Marcus Reed | KC        |           215
+ Marcus Reed | KC        |           209
+ Caleb Stone | BUF       |           208
+(22 rows)
+
+BEGIN
+ stat_id | passing_yards 
+---------+---------------
+       1 |           209
+(1 row)
+
+UPDATE 1
+ player_name | passing_yards 
+-------------+---------------
+ Caleb Stone |           356
+ Caleb Stone |           241
+ Caleb Stone |           240
+ Caleb Stone |           321
+ Caleb Stone |           300
+ Caleb Stone |           209
+(6 rows)
+
+ROLLBACK
+ season |     game_id     | home_away |       full_name       | score 
+--------+-----------------+-----------+-----------------------+-------
+   2024 | 2024_01_BAL_KC  | away      | Baltimore Ravens      |    20
+   2024 | 2024_01_BAL_KC  | home      | Kansas City Chiefs    |    27
+   2024 | 2024_01_GB_PHI  | away      | Green Bay Packers     |    29
+   2024 | 2024_01_GB_PHI  | home      | Philadelphia Eagles   |    34
+   2024 | 2024_01_ARI_BUF | away      | Arizona Cardinals     |    28
+   2024 | 2024_01_ARI_BUF | home      | Buffalo Bills         |    34
+   2024 | 2024_01_CAR_NO  | away      | Carolina Panthers     |    10
+   2024 | 2024_01_CAR_NO  | home      | New Orleans Saints    |    47
+   2024 | 2024_01_DAL_CLE | away      | Dallas Cowboys        |    33
+   2024 | 2024_01_DAL_CLE | home      | Cleveland Browns      |    17
+   2024 | 2024_01_DEN_SEA | away      | Denver Broncos        |    20
+   2024 | 2024_01_DEN_SEA | home      | Seattle Seahawks      |    26
+   2024 | 2024_01_HOU_IND | away      | Houston Texans        |    29
+   2024 | 2024_01_HOU_IND | home      | Indianapolis Colts    |    27
+   2024 | 2024_01_JAX_MIA | away      | Jacksonville Jaguars  |    17
+   2024 | 2024_01_JAX_MIA | home      | Miami Dolphins        |    20
+   2024 | 2024_01_LA_DET  | home      | Detroit Lions         |    26
+   2024 | 2024_01_LV_LAC  | away      | Las Vegas Raiders     |    10
+   2024 | 2024_01_LV_LAC  | home      | Los Angeles Chargers  |    22
+   2024 | 2024_01_MIN_NYG | away      | Minnesota Vikings     |    28
+   2024 | 2024_01_MIN_NYG | home      | New York Giants       |     6
+   2024 | 2024_01_NE_CIN  | away      | New England Patriots  |    16
+   2024 | 2024_01_NE_CIN  | home      | Cincinnati Bengals    |    10
+   2024 | 2024_01_PIT_ATL | away      | Pittsburgh Steelers   |    18
+   2024 | 2024_01_PIT_ATL | home      | Atlanta Falcons       |    10
+   2024 | 2024_01_TEN_CHI | away      | Tennessee Titans      |    17
+   2024 | 2024_01_TEN_CHI | home      | Chicago Bears         |    24
+   2024 | 2024_01_WAS_TB  | away      | Washington Commanders |    20
+   2024 | 2024_01_WAS_TB  | home      | Tampa Bay Buccaneers  |    37
+   2024 | 2024_01_NYJ_SF  | away      | New York Jets         |    19
+   2024 | 2024_01_NYJ_SF  | home      | San Francisco 49ers   |    32
+   2024 | 2024_02_BUF_MIA | away      | Buffalo Bills         |    31
+   2024 | 2024_02_BUF_MIA | home      | Miami Dolphins        |    10
+   2024 | 2024_02_CHI_HOU | away      | Chicago Bears         |    13
+   2024 | 2024_02_CHI_HOU | home      | Houston Texans        |    19
+   2024 | 2024_02_CIN_KC  | away      | Cincinnati Bengals    |    25
+   2024 | 2024_02_CIN_KC  | home      | Kansas City Chiefs    |    26
+   2024 | 2024_02_CLE_JAX | away      | Cleveland Browns      |    18
+   2024 | 2024_02_CLE_JAX | home      | Jacksonville Jaguars  |    13
+   2024 | 2024_02_IND_GB  | away      | Indianapolis Colts    |    10
+   2024 | 2024_02_IND_GB  | home      | Green Bay Packers     |    16
+   2024 | 2024_02_LA_ARI  | home      | Arizona Cardinals     |    41
+   2024 | 2024_02_LAC_CAR | away      | Los Angeles Chargers  |    26
+   2024 | 2024_02_LAC_CAR | home      | Carolina Panthers     |     3
+   2024 | 2024_02_LV_BAL  | away      | Las Vegas Raiders     |    26
+   2024 | 2024_02_LV_BAL  | home      | Baltimore Ravens      |    23
+   2024 | 2024_02_NO_DAL  | away      | New Orleans Saints    |    44
+   2024 | 2024_02_NO_DAL  | home      | Dallas Cowboys        |    19
+   2024 | 2024_02_NYG_WAS | away      | New York Giants       |    18
+   2024 | 2024_02_NYG_WAS | home      | Washington Commanders |    21
+   2024 | 2024_02_NYJ_TEN | away      | New York Jets         |    24
+   2024 | 2024_02_NYJ_TEN | home      | Tennessee Titans      |    17
+   2024 | 2024_02_PIT_DEN | away      | Pittsburgh Steelers   |    13
+   2024 | 2024_02_PIT_DEN | home      | Denver Broncos        |     6
+   2024 | 2024_02_SEA_NE  | away      | Seattle Seahawks      |    23
+   2024 | 2024_02_SEA_NE  | home      | New England Patriots  |    20
+   2024 | 2024_02_SF_MIN  | away      | San Francisco 49ers   |    17
+   2024 | 2024_02_SF_MIN  | home      | Minnesota Vikings     |    23
+   2024 | 2024_02_TB_DET  | away      | Tampa Bay Buccaneers  |    20
+   2024 | 2024_02_TB_DET  | home      | Detroit Lions         |    16
+   2024 | 2024_02_ATL_PHI | away      | Atlanta Falcons       |    22
+   2024 | 2024_02_ATL_PHI | home      | Philadelphia Eagles   |    21
+   2024 | 2024_03_NE_NYJ  | away      | New England Patriots  |     3
+   2024 | 2024_03_NE_NYJ  | home      | New York Jets         |    24
+   2024 | 2024_03_BAL_DAL | away      | Baltimore Ravens      |    28
+   2024 | 2024_03_BAL_DAL | home      | Dallas Cowboys        |    25
+   2024 | 2024_03_CAR_LV  | away      | Carolina Panthers     |    36
+   2024 | 2024_03_CAR_LV  | home      | Las Vegas Raiders     |    22
+   2024 | 2024_03_CHI_IND | away      | Chicago Bears         |    16
+   2024 | 2024_03_CHI_IND | home      | Indianapolis Colts    |    21
+   2024 | 2024_03_DEN_TB  | away      | Denver Broncos        |    26
+   2024 | 2024_03_DEN_TB  | home      | Tampa Bay Buccaneers  |     7
+   2024 | 2024_03_DET_ARI | away      | Detroit Lions         |    20
+   2024 | 2024_03_DET_ARI | home      | Arizona Cardinals     |    13
+   2024 | 2024_03_GB_TEN  | away      | Green Bay Packers     |    30
+   2024 | 2024_03_GB_TEN  | home      | Tennessee Titans      |    14
+   2024 | 2024_03_HOU_MIN | away      | Houston Texans        |     7
+   2024 | 2024_03_HOU_MIN | home      | Minnesota Vikings     |    34
+   2024 | 2024_03_KC_ATL  | away      | Kansas City Chiefs    |    22
+   2024 | 2024_03_KC_ATL  | home      | Atlanta Falcons       |    17
+   2024 | 2024_03_LAC_PIT | away      | Los Angeles Chargers  |    10
+   2024 | 2024_03_LAC_PIT | home      | Pittsburgh Steelers   |    20
+   2024 | 2024_03_MIA_SEA | away      | Miami Dolphins        |     3
+   2024 | 2024_03_MIA_SEA | home      | Seattle Seahawks      |    24
+   2024 | 2024_03_NYG_CLE | away      | New York Giants       |    21
+   2024 | 2024_03_NYG_CLE | home      | Cleveland Browns      |    15
+   2024 | 2024_03_PHI_NO  | away      | Philadelphia Eagles   |    15
+   2024 | 2024_03_PHI_NO  | home      | New Orleans Saints    |    12
+   2024 | 2024_03_SF_LA   | away      | San Francisco 49ers   |    24
+   2024 | 2024_03_JAX_BUF | away      | Jacksonville Jaguars  |    10
+   2024 | 2024_03_JAX_BUF | home      | Buffalo Bills         |    47
+   2024 | 2024_03_WAS_CIN | away      | Washington Commanders |    38
+   2024 | 2024_03_WAS_CIN | home      | Cincinnati Bengals    |    33
+   2024 | 2024_04_DAL_NYG | away      | Dallas Cowboys        |    20
+   2024 | 2024_04_DAL_NYG | home      | New York Giants       |    15
+   2024 | 2024_04_BUF_BAL | away      | Buffalo Bills         |    10
+   2024 | 2024_04_BUF_BAL | home      | Baltimore Ravens      |    35
+   2024 | 2024_04_CIN_CAR | away      | Cincinnati Bengals    |    34
+   2024 | 2024_04_CIN_CAR | home      | Carolina Panthers     |    24
+   2024 | 2024_04_CLE_LV  | away      | Cleveland Browns      |    16
+   2024 | 2024_04_CLE_LV  | home      | Las Vegas Raiders     |    20
+   2024 | 2024_04_DEN_NYJ | away      | Denver Broncos        |    10
+   2024 | 2024_04_DEN_NYJ | home      | New York Jets         |     9
+   2024 | 2024_04_JAX_HOU | away      | Jacksonville Jaguars  |    20
+   2024 | 2024_04_JAX_HOU | home      | Houston Texans        |    24
+   2024 | 2024_04_KC_LAC  | away      | Kansas City Chiefs    |    17
+   2024 | 2024_04_KC_LAC  | home      | Los Angeles Chargers  |    10
+   2024 | 2024_04_LA_CHI  | home      | Chicago Bears         |    24
+   2024 | 2024_04_MIN_GB  | away      | Minnesota Vikings     |    31
+   2024 | 2024_04_MIN_GB  | home      | Green Bay Packers     |    29
+   2024 | 2024_04_NE_SF   | away      | New England Patriots  |    13
+   2024 | 2024_04_NE_SF   | home      | San Francisco 49ers   |    30
+   2024 | 2024_04_NO_ATL  | away      | New Orleans Saints    |    24
+   2024 | 2024_04_NO_ATL  | home      | Atlanta Falcons       |    26
+   2024 | 2024_04_PHI_TB  | away      | Philadelphia Eagles   |    16
+   2024 | 2024_04_PHI_TB  | home      | Tampa Bay Buccaneers  |    33
+   2024 | 2024_04_PIT_IND | away      | Pittsburgh Steelers   |    24
+   2024 | 2024_04_PIT_IND | home      | Indianapolis Colts    |    27
+   2024 | 2024_04_WAS_ARI | away      | Washington Commanders |    42
+   2024 | 2024_04_WAS_ARI | home      | Arizona Cardinals     |    14
+   2024 | 2024_04_SEA_DET | away      | Seattle Seahawks      |    29
+   2024 | 2024_04_SEA_DET | home      | Detroit Lions         |    42
+   2024 | 2024_04_TEN_MIA | away      | Tennessee Titans      |    31
+   2024 | 2024_04_TEN_MIA | home      | Miami Dolphins        |    12
+   2024 | 2024_05_TB_ATL  | away      | Tampa Bay Buccaneers  |    30
+   2024 | 2024_05_TB_ATL  | home      | Atlanta Falcons       |    36
+   2024 | 2024_05_ARI_SF  | away      | Arizona Cardinals     |    24
+   2024 | 2024_05_ARI_SF  | home      | San Francisco 49ers   |    23
+   2024 | 2024_05_BAL_CIN | away      | Baltimore Ravens      |    41
+   2024 | 2024_05_BAL_CIN | home      | Cincinnati Bengals    |    38
+   2024 | 2024_05_BUF_HOU | away      | Buffalo Bills         |    20
+   2024 | 2024_05_BUF_HOU | home      | Houston Texans        |    23
+   2024 | 2024_05_CAR_CHI | away      | Carolina Panthers     |    10
+   2024 | 2024_05_CAR_CHI | home      | Chicago Bears         |    36
+   2024 | 2024_05_CLE_WAS | away      | Cleveland Browns      |    13
+   2024 | 2024_05_CLE_WAS | home      | Washington Commanders |    34
+   2024 | 2024_05_DAL_PIT | away      | Dallas Cowboys        |    20
+   2024 | 2024_05_DAL_PIT | home      | Pittsburgh Steelers   |    17
+   2024 | 2024_05_GB_LA   | away      | Green Bay Packers     |    24
+   2024 | 2024_05_IND_JAX | away      | Indianapolis Colts    |    34
+   2024 | 2024_05_IND_JAX | home      | Jacksonville Jaguars  |    37
+   2024 | 2024_05_LV_DEN  | away      | Las Vegas Raiders     |    18
+   2024 | 2024_05_LV_DEN  | home      | Denver Broncos        |    34
+   2024 | 2024_05_MIA_NE  | away      | Miami Dolphins        |    15
+   2024 | 2024_05_MIA_NE  | home      | New England Patriots  |    10
+   2024 | 2024_05_NYG_SEA | away      | New York Giants       |    29
+   2024 | 2024_05_NYG_SEA | home      | Seattle Seahawks      |    20
+   2024 | 2024_05_NYJ_MIN | away      | New York Jets         |    17
+   2024 | 2024_05_NYJ_MIN | home      | Minnesota Vikings     |    23
+   2024 | 2024_05_NO_KC   | away      | New Orleans Saints    |    13
+   2024 | 2024_05_NO_KC   | home      | Kansas City Chiefs    |    26
+   2024 | 2024_06_SF_SEA  | away      | San Francisco 49ers   |    36
+   2024 | 2024_06_SF_SEA  | home      | Seattle Seahawks      |    24
+   2024 | 2024_06_ARI_GB  | away      | Arizona Cardinals     |    13
+   2024 | 2024_06_ARI_GB  | home      | Green Bay Packers     |    34
+   2024 | 2024_06_ATL_CAR | away      | Atlanta Falcons       |    38
+   2024 | 2024_06_ATL_CAR | home      | Carolina Panthers     |    20
+   2024 | 2024_06_CIN_NYG | away      | Cincinnati Bengals    |    17
+   2024 | 2024_06_CIN_NYG | home      | New York Giants       |     7
+   2024 | 2024_06_CLE_PHI | away      | Cleveland Browns      |    16
+   2024 | 2024_06_CLE_PHI | home      | Philadelphia Eagles   |    20
+   2024 | 2024_06_DET_DAL | away      | Detroit Lions         |    47
+   2024 | 2024_06_DET_DAL | home      | Dallas Cowboys        |     9
+   2024 | 2024_06_HOU_NE  | away      | Houston Texans        |    41
+   2024 | 2024_06_HOU_NE  | home      | New England Patriots  |    21
+   2024 | 2024_06_IND_TEN | away      | Indianapolis Colts    |    20
+   2024 | 2024_06_IND_TEN | home      | Tennessee Titans      |    17
+   2024 | 2024_06_JAX_CHI | away      | Jacksonville Jaguars  |    16
+   2024 | 2024_06_JAX_CHI | home      | Chicago Bears         |    35
+   2024 | 2024_06_LAC_DEN | away      | Los Angeles Chargers  |    23
+   2024 | 2024_06_LAC_DEN | home      | Denver Broncos        |    16
+   2024 | 2024_06_PIT_LV  | away      | Pittsburgh Steelers   |    32
+   2024 | 2024_06_PIT_LV  | home      | Las Vegas Raiders     |    13
+   2024 | 2024_06_TB_NO   | away      | Tampa Bay Buccaneers  |    51
+   2024 | 2024_06_TB_NO   | home      | New Orleans Saints    |    27
+   2024 | 2024_06_WAS_BAL | away      | Washington Commanders |    23
+   2024 | 2024_06_WAS_BAL | home      | Baltimore Ravens      |    30
+   2024 | 2024_06_BUF_NYJ | away      | Buffalo Bills         |    23
+   2024 | 2024_06_BUF_NYJ | home      | New York Jets         |    20
+   2024 | 2024_07_DEN_NO  | away      | Denver Broncos        |    33
+   2024 | 2024_07_DEN_NO  | home      | New Orleans Saints    |    10
+   2024 | 2024_07_CAR_WAS | away      | Carolina Panthers     |     7
+   2024 | 2024_07_CAR_WAS | home      | Washington Commanders |    40
+   2024 | 2024_07_CIN_CLE | away      | Cincinnati Bengals    |    21
+   2024 | 2024_07_CIN_CLE | home      | Cleveland Browns      |    14
+   2024 | 2024_07_DET_MIN | away      | Detroit Lions         |    31
+   2024 | 2024_07_DET_MIN | home      | Minnesota Vikings     |    29
+   2024 | 2024_07_HOU_GB  | away      | Houston Texans        |    22
+   2024 | 2024_07_HOU_GB  | home      | Green Bay Packers     |    24
+   2024 | 2024_07_KC_SF   | away      | Kansas City Chiefs    |    28
+   2024 | 2024_07_KC_SF   | home      | San Francisco 49ers   |    18
+   2024 | 2024_07_LV_LA   | away      | Las Vegas Raiders     |    15
+   2024 | 2024_07_MIA_IND | away      | Miami Dolphins        |    10
+   2024 | 2024_07_MIA_IND | home      | Indianapolis Colts    |    16
+   2024 | 2024_07_NE_JAX  | away      | New England Patriots  |    16
+   2024 | 2024_07_NE_JAX  | home      | Jacksonville Jaguars  |    32
+   2024 | 2024_07_NYJ_PIT | away      | New York Jets         |    15
+   2024 | 2024_07_NYJ_PIT | home      | Pittsburgh Steelers   |    37
+   2024 | 2024_07_PHI_NYG | away      | Philadelphia Eagles   |    28
+   2024 | 2024_07_PHI_NYG | home      | New York Giants       |     3
+   2024 | 2024_07_SEA_ATL | away      | Seattle Seahawks      |    34
+   2024 | 2024_07_SEA_ATL | home      | Atlanta Falcons       |    14
+   2024 | 2024_07_TEN_BUF | away      | Tennessee Titans      |    10
+   2024 | 2024_07_TEN_BUF | home      | Buffalo Bills         |    34
+   2024 | 2024_07_BAL_TB  | away      | Baltimore Ravens      |    41
+   2024 | 2024_07_BAL_TB  | home      | Tampa Bay Buccaneers  |    31
+   2024 | 2024_07_LAC_ARI | away      | Los Angeles Chargers  |    15
+   2024 | 2024_07_LAC_ARI | home      | Arizona Cardinals     |    17
+   2024 | 2024_08_MIN_LA  | away      | Minnesota Vikings     |    20
+   2024 | 2024_08_ARI_MIA | away      | Arizona Cardinals     |    28
+   2024 | 2024_08_ARI_MIA | home      | Miami Dolphins        |    27
+   2024 | 2024_08_ATL_TB  | away      | Atlanta Falcons       |    31
+   2024 | 2024_08_ATL_TB  | home      | Tampa Bay Buccaneers  |    26
+   2024 | 2024_08_BAL_CLE | away      | Baltimore Ravens      |    24
+   2024 | 2024_08_BAL_CLE | home      | Cleveland Browns      |    29
+   2024 | 2024_08_BUF_SEA | away      | Buffalo Bills         |    31
+   2024 | 2024_08_BUF_SEA | home      | Seattle Seahawks      |    10
+   2024 | 2024_08_CAR_DEN | away      | Carolina Panthers     |    14
+   2024 | 2024_08_CAR_DEN | home      | Denver Broncos        |    28
+   2024 | 2024_08_CHI_WAS | away      | Chicago Bears         |    15
+   2024 | 2024_08_CHI_WAS | home      | Washington Commanders |    18
+   2024 | 2024_08_DAL_SF  | away      | Dallas Cowboys        |    24
+   2024 | 2024_08_DAL_SF  | home      | San Francisco 49ers   |    30
+   2024 | 2024_08_GB_JAX  | away      | Green Bay Packers     |    30
+   2024 | 2024_08_GB_JAX  | home      | Jacksonville Jaguars  |    27
+   2024 | 2024_08_IND_HOU | away      | Indianapolis Colts    |    20
+   2024 | 2024_08_IND_HOU | home      | Houston Texans        |    23
+   2024 | 2024_08_KC_LV   | away      | Kansas City Chiefs    |    27
+   2024 | 2024_08_KC_LV   | home      | Las Vegas Raiders     |    20
+   2024 | 2024_08_NO_LAC  | away      | New Orleans Saints    |     8
+   2024 | 2024_08_NO_LAC  | home      | Los Angeles Chargers  |    26
+   2024 | 2024_08_NYJ_NE  | away      | New York Jets         |    22
+   2024 | 2024_08_NYJ_NE  | home      | New England Patriots  |    25
+   2024 | 2024_08_PHI_CIN | away      | Philadelphia Eagles   |    37
+   2024 | 2024_08_PHI_CIN | home      | Cincinnati Bengals    |    17
+   2024 | 2024_08_TEN_DET | away      | Tennessee Titans      |    14
+   2024 | 2024_08_TEN_DET | home      | Detroit Lions         |    52
+   2024 | 2024_08_NYG_PIT | away      | New York Giants       |    18
+   2024 | 2024_08_NYG_PIT | home      | Pittsburgh Steelers   |    26
+   2024 | 2024_09_HOU_NYJ | away      | Houston Texans        |    13
+   2024 | 2024_09_HOU_NYJ | home      | New York Jets         |    21
+   2024 | 2024_09_CHI_ARI | away      | Chicago Bears         |     9
+   2024 | 2024_09_CHI_ARI | home      | Arizona Cardinals     |    29
+   2024 | 2024_09_DAL_ATL | away      | Dallas Cowboys        |    21
+   2024 | 2024_09_DAL_ATL | home      | Atlanta Falcons       |    27
+   2024 | 2024_09_DEN_BAL | away      | Denver Broncos        |    10
+   2024 | 2024_09_DEN_BAL | home      | Baltimore Ravens      |    41
+   2024 | 2024_09_DET_GB  | away      | Detroit Lions         |    24
+   2024 | 2024_09_DET_GB  | home      | Green Bay Packers     |    14
+   2024 | 2024_09_IND_MIN | away      | Indianapolis Colts    |    13
+   2024 | 2024_09_IND_MIN | home      | Minnesota Vikings     |    21
+   2024 | 2024_09_JAX_PHI | away      | Jacksonville Jaguars  |    23
+   2024 | 2024_09_JAX_PHI | home      | Philadelphia Eagles   |    28
+   2024 | 2024_09_LAC_CLE | away      | Los Angeles Chargers  |    27
+   2024 | 2024_09_LAC_CLE | home      | Cleveland Browns      |    10
+   2024 | 2024_09_LA_SEA  | home      | Seattle Seahawks      |    20
+   2024 | 2024_09_LV_CIN  | away      | Las Vegas Raiders     |    24
+   2024 | 2024_09_LV_CIN  | home      | Cincinnati Bengals    |    41
+   2024 | 2024_09_MIA_BUF | away      | Miami Dolphins        |    27
+   2024 | 2024_09_MIA_BUF | home      | Buffalo Bills         |    30
+   2024 | 2024_09_NE_TEN  | away      | New England Patriots  |    17
+   2024 | 2024_09_NE_TEN  | home      | Tennessee Titans      |    20
+   2024 | 2024_09_NO_CAR  | away      | New Orleans Saints    |    22
+   2024 | 2024_09_NO_CAR  | home      | Carolina Panthers     |    23
+   2024 | 2024_09_WAS_NYG | away      | Washington Commanders |    27
+   2024 | 2024_09_WAS_NYG | home      | New York Giants       |    22
+   2024 | 2024_09_TB_KC   | away      | Tampa Bay Buccaneers  |    24
+   2024 | 2024_09_TB_KC   | home      | Kansas City Chiefs    |    30
+   2024 | 2024_10_CIN_BAL | away      | Cincinnati Bengals    |    34
+   2024 | 2024_10_CIN_BAL | home      | Baltimore Ravens      |    35
+   2024 | 2024_10_ATL_NO  | away      | Atlanta Falcons       |    17
+   2024 | 2024_10_ATL_NO  | home      | New Orleans Saints    |    20
+   2024 | 2024_10_BUF_IND | away      | Buffalo Bills         |    30
+   2024 | 2024_10_BUF_IND | home      | Indianapolis Colts    |    20
+   2024 | 2024_10_DEN_KC  | away      | Denver Broncos        |    14
+   2024 | 2024_10_DEN_KC  | home      | Kansas City Chiefs    |    16
+   2024 | 2024_10_DET_HOU | away      | Detroit Lions         |    26
+   2024 | 2024_10_DET_HOU | home      | Houston Texans        |    23
+   2024 | 2024_10_MIN_JAX | away      | Minnesota Vikings     |    12
+   2024 | 2024_10_MIN_JAX | home      | Jacksonville Jaguars  |     7
+   2024 | 2024_10_NE_CHI  | away      | New England Patriots  |    19
+   2024 | 2024_10_NE_CHI  | home      | Chicago Bears         |     3
+   2024 | 2024_10_NYG_CAR | away      | New York Giants       |    17
+   2024 | 2024_10_NYG_CAR | home      | Carolina Panthers     |    20
+   2024 | 2024_10_NYJ_ARI | away      | New York Jets         |     6
+   2024 | 2024_10_NYJ_ARI | home      | Arizona Cardinals     |    31
+   2024 | 2024_10_PHI_DAL | away      | Philadelphia Eagles   |    34
+   2024 | 2024_10_PHI_DAL | home      | Dallas Cowboys        |     6
+   2024 | 2024_10_PIT_WAS | away      | Pittsburgh Steelers   |    28
+   2024 | 2024_10_PIT_WAS | home      | Washington Commanders |    27
+   2024 | 2024_10_SF_TB   | away      | San Francisco 49ers   |    23
+   2024 | 2024_10_SF_TB   | home      | Tampa Bay Buccaneers  |    20
+   2024 | 2024_10_TEN_LAC | away      | Tennessee Titans      |    17
+   2024 | 2024_10_TEN_LAC | home      | Los Angeles Chargers  |    27
+   2024 | 2024_10_MIA_LA  | away      | Miami Dolphins        |    23
+   2024 | 2024_11_WAS_PHI | away      | Washington Commanders |    18
+   2024 | 2024_11_WAS_PHI | home      | Philadelphia Eagles   |    26
+   2024 | 2024_11_ATL_DEN | away      | Atlanta Falcons       |     6
+   2024 | 2024_11_ATL_DEN | home      | Denver Broncos        |    38
+   2024 | 2024_11_BAL_PIT | away      | Baltimore Ravens      |    16
+   2024 | 2024_11_BAL_PIT | home      | Pittsburgh Steelers   |    18
+   2024 | 2024_11_CIN_LAC | away      | Cincinnati Bengals    |    27
+   2024 | 2024_11_CIN_LAC | home      | Los Angeles Chargers  |    34
+   2024 | 2024_11_CLE_NO  | away      | Cleveland Browns      |    14
+   2024 | 2024_11_CLE_NO  | home      | New Orleans Saints    |    35
+   2024 | 2024_11_GB_CHI  | away      | Green Bay Packers     |    20
+   2024 | 2024_11_GB_CHI  | home      | Chicago Bears         |    19
+   2024 | 2024_11_IND_NYJ | away      | Indianapolis Colts    |    28
+   2024 | 2024_11_IND_NYJ | home      | New York Jets         |    27
+   2024 | 2024_11_JAX_DET | away      | Jacksonville Jaguars  |     6
+   2024 | 2024_11_JAX_DET | home      | Detroit Lions         |    52
+   2024 | 2024_11_KC_BUF  | away      | Kansas City Chiefs    |    21
+   2024 | 2024_11_KC_BUF  | home      | Buffalo Bills         |    30
+   2024 | 2024_11_LA_NE   | home      | New England Patriots  |    22
+   2024 | 2024_11_LV_MIA  | away      | Las Vegas Raiders     |    19
+   2024 | 2024_11_LV_MIA  | home      | Miami Dolphins        |    34
+   2024 | 2024_11_MIN_TEN | away      | Minnesota Vikings     |    23
+   2024 | 2024_11_MIN_TEN | home      | Tennessee Titans      |    13
+   2024 | 2024_11_SEA_SF  | away      | Seattle Seahawks      |    20
+   2024 | 2024_11_SEA_SF  | home      | San Francisco 49ers   |    17
+   2024 | 2024_11_HOU_DAL | away      | Houston Texans        |    34
+   2024 | 2024_11_HOU_DAL | home      | Dallas Cowboys        |    10
+   2024 | 2024_12_PIT_CLE | away      | Pittsburgh Steelers   |    19
+   2024 | 2024_12_PIT_CLE | home      | Cleveland Browns      |    24
+   2024 | 2024_12_ARI_SEA | away      | Arizona Cardinals     |     6
+   2024 | 2024_12_ARI_SEA | home      | Seattle Seahawks      |    16
+   2024 | 2024_12_DAL_WAS | away      | Dallas Cowboys        |    34
+   2024 | 2024_12_DAL_WAS | home      | Washington Commanders |    26
+   2024 | 2024_12_DEN_LV  | away      | Denver Broncos        |    29
+   2024 | 2024_12_DEN_LV  | home      | Las Vegas Raiders     |    19
+   2024 | 2024_12_DET_IND | away      | Detroit Lions         |    24
+   2024 | 2024_12_DET_IND | home      | Indianapolis Colts    |     6
+   2024 | 2024_12_KC_CAR  | away      | Kansas City Chiefs    |    30
+   2024 | 2024_12_KC_CAR  | home      | Carolina Panthers     |    27
+   2024 | 2024_12_MIN_CHI | away      | Minnesota Vikings     |    30
+   2024 | 2024_12_MIN_CHI | home      | Chicago Bears         |    27
+   2024 | 2024_12_NE_MIA  | away      | New England Patriots  |    15
+   2024 | 2024_12_NE_MIA  | home      | Miami Dolphins        |    34
+   2024 | 2024_12_PHI_LA  | away      | Philadelphia Eagles   |    37
+   2024 | 2024_12_SF_GB   | away      | San Francisco 49ers   |    10
+   2024 | 2024_12_SF_GB   | home      | Green Bay Packers     |    38
+   2024 | 2024_12_TB_NYG  | away      | Tampa Bay Buccaneers  |    30
+   2024 | 2024_12_TB_NYG  | home      | New York Giants       |     7
+   2024 | 2024_12_TEN_HOU | away      | Tennessee Titans      |    32
+   2024 | 2024_12_TEN_HOU | home      | Houston Texans        |    27
+   2024 | 2024_12_BAL_LAC | away      | Baltimore Ravens      |    30
+   2024 | 2024_12_BAL_LAC | home      | Los Angeles Chargers  |    23
+   2024 | 2024_13_CHI_DET | away      | Chicago Bears         |    20
+   2024 | 2024_13_CHI_DET | home      | Detroit Lions         |    23
+   2024 | 2024_13_MIA_GB  | away      | Miami Dolphins        |    17
+   2024 | 2024_13_MIA_GB  | home      | Green Bay Packers     |    30
+   2024 | 2024_13_NYG_DAL | away      | New York Giants       |    20
+   2024 | 2024_13_NYG_DAL | home      | Dallas Cowboys        |    27
+   2024 | 2024_13_LV_KC   | away      | Las Vegas Raiders     |    17
+   2024 | 2024_13_LV_KC   | home      | Kansas City Chiefs    |    19
+   2024 | 2024_13_ARI_MIN | away      | Arizona Cardinals     |    22
+   2024 | 2024_13_ARI_MIN | home      | Minnesota Vikings     |    23
+   2024 | 2024_13_HOU_JAX | away      | Houston Texans        |    23
+   2024 | 2024_13_HOU_JAX | home      | Jacksonville Jaguars  |    20
+   2024 | 2024_13_IND_NE  | away      | Indianapolis Colts    |    25
+   2024 | 2024_13_IND_NE  | home      | New England Patriots  |    24
+   2024 | 2024_13_LAC_ATL | away      | Los Angeles Chargers  |    17
+   2024 | 2024_13_LAC_ATL | home      | Atlanta Falcons       |    13
+   2024 | 2024_13_LA_NO   | home      | New Orleans Saints    |    14
+   2024 | 2024_13_PHI_BAL | away      | Philadelphia Eagles   |    24
+   2024 | 2024_13_PHI_BAL | home      | Baltimore Ravens      |    19
+   2024 | 2024_13_PIT_CIN | away      | Pittsburgh Steelers   |    44
+   2024 | 2024_13_PIT_CIN | home      | Cincinnati Bengals    |    38
+   2024 | 2024_13_SEA_NYJ | away      | Seattle Seahawks      |    26
+   2024 | 2024_13_SEA_NYJ | home      | New York Jets         |    21
+   2024 | 2024_13_SF_BUF  | away      | San Francisco 49ers   |    10
+   2024 | 2024_13_SF_BUF  | home      | Buffalo Bills         |    35
+   2024 | 2024_13_TB_CAR  | away      | Tampa Bay Buccaneers  |    26
+   2024 | 2024_13_TB_CAR  | home      | Carolina Panthers     |    23
+   2024 | 2024_13_TEN_WAS | away      | Tennessee Titans      |    19
+   2024 | 2024_13_TEN_WAS | home      | Washington Commanders |    42
+   2024 | 2024_13_CLE_DEN | away      | Cleveland Browns      |    32
+   2024 | 2024_13_CLE_DEN | home      | Denver Broncos        |    41
+   2024 | 2024_14_GB_DET  | away      | Green Bay Packers     |    31
+   2024 | 2024_14_GB_DET  | home      | Detroit Lions         |    34
+   2024 | 2024_14_ATL_MIN | away      | Atlanta Falcons       |    21
+   2024 | 2024_14_ATL_MIN | home      | Minnesota Vikings     |    42
+   2024 | 2024_14_BUF_LA  | away      | Buffalo Bills         |    42
+   2024 | 2024_14_CAR_PHI | away      | Carolina Panthers     |    16
+   2024 | 2024_14_CAR_PHI | home      | Philadelphia Eagles   |    22
+   2024 | 2024_14_CHI_SF  | away      | Chicago Bears         |    13
+   2024 | 2024_14_CHI_SF  | home      | San Francisco 49ers   |    38
+   2024 | 2024_14_CLE_PIT | away      | Cleveland Browns      |    14
+   2024 | 2024_14_CLE_PIT | home      | Pittsburgh Steelers   |    27
+   2024 | 2024_14_JAX_TEN | away      | Jacksonville Jaguars  |    10
+   2024 | 2024_14_JAX_TEN | home      | Tennessee Titans      |     6
+   2024 | 2024_14_LAC_KC  | away      | Los Angeles Chargers  |    17
+   2024 | 2024_14_LAC_KC  | home      | Kansas City Chiefs    |    19
+   2024 | 2024_14_LV_TB   | away      | Las Vegas Raiders     |    13
+   2024 | 2024_14_LV_TB   | home      | Tampa Bay Buccaneers  |    28
+   2024 | 2024_14_NO_NYG  | away      | New Orleans Saints    |    14
+   2024 | 2024_14_NO_NYG  | home      | New York Giants       |    11
+   2024 | 2024_14_NYJ_MIA | away      | New York Jets         |    26
+   2024 | 2024_14_NYJ_MIA | home      | Miami Dolphins        |    32
+   2024 | 2024_14_SEA_ARI | away      | Seattle Seahawks      |    30
+   2024 | 2024_14_SEA_ARI | home      | Arizona Cardinals     |    18
+   2024 | 2024_14_CIN_DAL | away      | Cincinnati Bengals    |    27
+   2024 | 2024_14_CIN_DAL | home      | Dallas Cowboys        |    20
+   2024 | 2024_15_LA_SF   | home      | San Francisco 49ers   |     6
+   2024 | 2024_15_BAL_NYG | away      | Baltimore Ravens      |    35
+   2024 | 2024_15_BAL_NYG | home      | New York Giants       |    14
+   2024 | 2024_15_BUF_DET | away      | Buffalo Bills         |    48
+   2024 | 2024_15_BUF_DET | home      | Detroit Lions         |    42
+   2024 | 2024_15_CIN_TEN | away      | Cincinnati Bengals    |    37
+   2024 | 2024_15_CIN_TEN | home      | Tennessee Titans      |    27
+   2024 | 2024_15_DAL_CAR | away      | Dallas Cowboys        |    30
+   2024 | 2024_15_DAL_CAR | home      | Carolina Panthers     |    14
+   2024 | 2024_15_GB_SEA  | away      | Green Bay Packers     |    30
+   2024 | 2024_15_GB_SEA  | home      | Seattle Seahawks      |    13
+   2024 | 2024_15_IND_DEN | away      | Indianapolis Colts    |    13
+   2024 | 2024_15_IND_DEN | home      | Denver Broncos        |    31
+   2024 | 2024_15_KC_CLE  | away      | Kansas City Chiefs    |    21
+   2024 | 2024_15_KC_CLE  | home      | Cleveland Browns      |     7
+   2024 | 2024_15_MIA_HOU | away      | Miami Dolphins        |    12
+   2024 | 2024_15_MIA_HOU | home      | Houston Texans        |    20
+   2024 | 2024_15_NE_ARI  | away      | New England Patriots  |    17
+   2024 | 2024_15_NE_ARI  | home      | Arizona Cardinals     |    30
+   2024 | 2024_15_NYJ_JAX | away      | New York Jets         |    32
+   2024 | 2024_15_NYJ_JAX | home      | Jacksonville Jaguars  |    25
+   2024 | 2024_15_PIT_PHI | away      | Pittsburgh Steelers   |    13
+   2024 | 2024_15_PIT_PHI | home      | Philadelphia Eagles   |    27
+   2024 | 2024_15_TB_LAC  | away      | Tampa Bay Buccaneers  |    40
+   2024 | 2024_15_TB_LAC  | home      | Los Angeles Chargers  |    17
+   2024 | 2024_15_WAS_NO  | away      | Washington Commanders |    20
+   2024 | 2024_15_WAS_NO  | home      | New Orleans Saints    |    19
+   2024 | 2024_15_ATL_LV  | away      | Atlanta Falcons       |    15
+   2024 | 2024_15_ATL_LV  | home      | Las Vegas Raiders     |     9
+   2024 | 2024_15_CHI_MIN | away      | Chicago Bears         |    12
+   2024 | 2024_15_CHI_MIN | home      | Minnesota Vikings     |    30
+   2024 | 2024_16_DEN_LAC | away      | Denver Broncos        |    27
+   2024 | 2024_16_DEN_LAC | home      | Los Angeles Chargers  |    34
+   2024 | 2024_16_HOU_KC  | away      | Houston Texans        |    19
+   2024 | 2024_16_HOU_KC  | home      | Kansas City Chiefs    |    27
+   2024 | 2024_16_PIT_BAL | away      | Pittsburgh Steelers   |    17
+   2024 | 2024_16_PIT_BAL | home      | Baltimore Ravens      |    34
+   2024 | 2024_16_ARI_CAR | away      | Arizona Cardinals     |    30
+   2024 | 2024_16_ARI_CAR | home      | Carolina Panthers     |    36
+   2024 | 2024_16_CLE_CIN | away      | Cleveland Browns      |     6
+   2024 | 2024_16_CLE_CIN | home      | Cincinnati Bengals    |    24
+   2024 | 2024_16_DET_CHI | away      | Detroit Lions         |    34
+   2024 | 2024_16_DET_CHI | home      | Chicago Bears         |    17
+   2024 | 2024_16_JAX_LV  | away      | Jacksonville Jaguars  |    14
+   2024 | 2024_16_JAX_LV  | home      | Las Vegas Raiders     |    19
+   2024 | 2024_16_LA_NYJ  | home      | New York Jets         |     9
+   2024 | 2024_16_MIN_SEA | away      | Minnesota Vikings     |    27
+   2024 | 2024_16_MIN_SEA | home      | Seattle Seahawks      |    24
+   2024 | 2024_16_NE_BUF  | away      | New England Patriots  |    21
+   2024 | 2024_16_NE_BUF  | home      | Buffalo Bills         |    24
+   2024 | 2024_16_NYG_ATL | away      | New York Giants       |     7
+   2024 | 2024_16_NYG_ATL | home      | Atlanta Falcons       |    34
+   2024 | 2024_16_PHI_WAS | away      | Philadelphia Eagles   |    33
+   2024 | 2024_16_PHI_WAS | home      | Washington Commanders |    36
+   2024 | 2024_16_SF_MIA  | away      | San Francisco 49ers   |    17
+   2024 | 2024_16_SF_MIA  | home      | Miami Dolphins        |    29
+   2024 | 2024_16_TB_DAL  | away      | Tampa Bay Buccaneers  |    24
+   2024 | 2024_16_TB_DAL  | home      | Dallas Cowboys        |    26
+   2024 | 2024_16_TEN_IND | away      | Tennessee Titans      |    30
+   2024 | 2024_16_TEN_IND | home      | Indianapolis Colts    |    38
+   2024 | 2024_16_NO_GB   | away      | New Orleans Saints    |     0
+   2024 | 2024_16_NO_GB   | home      | Green Bay Packers     |    34
+   2024 | 2024_17_BAL_HOU | away      | Baltimore Ravens      |    31
+   2024 | 2024_17_BAL_HOU | home      | Houston Texans        |     2
+   2024 | 2024_17_KC_PIT  | away      | Kansas City Chiefs    |    29
+   2024 | 2024_17_KC_PIT  | home      | Pittsburgh Steelers   |    10
+   2024 | 2024_17_SEA_CHI | away      | Seattle Seahawks      |     6
+   2024 | 2024_17_SEA_CHI | home      | Chicago Bears         |     3
+   2024 | 2024_17_ARI_LA  | away      | Arizona Cardinals     |     9
+   2024 | 2024_17_DEN_CIN | away      | Denver Broncos        |    24
+   2024 | 2024_17_DEN_CIN | home      | Cincinnati Bengals    |    30
+   2024 | 2024_17_LAC_NE  | away      | Los Angeles Chargers  |    40
+   2024 | 2024_17_LAC_NE  | home      | New England Patriots  |     7
+   2024 | 2024_17_ATL_WAS | away      | Atlanta Falcons       |    24
+   2024 | 2024_17_ATL_WAS | home      | Washington Commanders |    30
+   2024 | 2024_17_CAR_TB  | away      | Carolina Panthers     |    14
+   2024 | 2024_17_CAR_TB  | home      | Tampa Bay Buccaneers  |    48
+   2024 | 2024_17_DAL_PHI | away      | Dallas Cowboys        |     7
+   2024 | 2024_17_DAL_PHI | home      | Philadelphia Eagles   |    41
+   2024 | 2024_17_GB_MIN  | away      | Green Bay Packers     |    25
+   2024 | 2024_17_GB_MIN  | home      | Minnesota Vikings     |    27
+   2024 | 2024_17_IND_NYG | away      | Indianapolis Colts    |    33
+   2024 | 2024_17_IND_NYG | home      | New York Giants       |    45
+   2024 | 2024_17_LV_NO   | away      | Las Vegas Raiders     |    25
+   2024 | 2024_17_LV_NO   | home      | New Orleans Saints    |    10
+   2024 | 2024_17_MIA_CLE | away      | Miami Dolphins        |    20
+   2024 | 2024_17_MIA_CLE | home      | Cleveland Browns      |     3
+   2024 | 2024_17_NYJ_BUF | away      | New York Jets         |    14
+   2024 | 2024_17_NYJ_BUF | home      | Buffalo Bills         |    40
+   2024 | 2024_17_TEN_JAX | away      | Tennessee Titans      |    13
+   2024 | 2024_17_TEN_JAX | home      | Jacksonville Jaguars  |    20
+   2024 | 2024_17_DET_SF  | away      | Detroit Lions         |    40
+   2024 | 2024_17_DET_SF  | home      | San Francisco 49ers   |    34
+   2024 | 2024_18_CIN_PIT | away      | Cincinnati Bengals    |    19
+   2024 | 2024_18_CIN_PIT | home      | Pittsburgh Steelers   |    17
+   2024 | 2024_18_CLE_BAL | away      | Cleveland Browns      |    10
+   2024 | 2024_18_CLE_BAL | home      | Baltimore Ravens      |    35
+   2024 | 2024_18_BUF_NE  | away      | Buffalo Bills         |    16
+   2024 | 2024_18_BUF_NE  | home      | New England Patriots  |    23
+   2024 | 2024_18_CAR_ATL | away      | Carolina Panthers     |    44
+   2024 | 2024_18_CAR_ATL | home      | Atlanta Falcons       |    38
+   2024 | 2024_18_CHI_GB  | away      | Chicago Bears         |    24
+   2024 | 2024_18_CHI_GB  | home      | Green Bay Packers     |    22
+   2024 | 2024_18_HOU_TEN | away      | Houston Texans        |    23
+   2024 | 2024_18_HOU_TEN | home      | Tennessee Titans      |    14
+   2024 | 2024_18_JAX_IND | away      | Jacksonville Jaguars  |    23
+   2024 | 2024_18_JAX_IND | home      | Indianapolis Colts    |    26
+   2024 | 2024_18_KC_DEN  | away      | Kansas City Chiefs    |     0
+   2024 | 2024_18_KC_DEN  | home      | Denver Broncos        |    38
+   2024 | 2024_18_LAC_LV  | away      | Los Angeles Chargers  |    34
+   2024 | 2024_18_LAC_LV  | home      | Las Vegas Raiders     |    20
+   2024 | 2024_18_MIA_NYJ | away      | Miami Dolphins        |    20
+   2024 | 2024_18_MIA_NYJ | home      | New York Jets         |    32
+   2024 | 2024_18_MIN_DET | away      | Minnesota Vikings     |     9
+   2024 | 2024_18_MIN_DET | home      | Detroit Lions         |    31
+   2024 | 2024_18_NO_TB   | away      | New Orleans Saints    |    19
+   2024 | 2024_18_NO_TB   | home      | Tampa Bay Buccaneers  |    27
+   2024 | 2024_18_NYG_PHI | away      | New York Giants       |    13
+   2024 | 2024_18_NYG_PHI | home      | Philadelphia Eagles   |    20
+   2024 | 2024_18_SEA_LA  | away      | Seattle Seahawks      |    30
+   2024 | 2024_18_SF_ARI  | away      | San Francisco 49ers   |    24
+   2024 | 2024_18_SF_ARI  | home      | Arizona Cardinals     |    47
+   2024 | 2024_18_WAS_DAL | away      | Washington Commanders |    23
+   2024 | 2024_18_WAS_DAL | home      | Dallas Cowboys        |    19
+   2024 | 2024_19_LAC_HOU | away      | Los Angeles Chargers  |    12
+   2024 | 2024_19_LAC_HOU | home      | Houston Texans        |    32
+   2024 | 2024_19_PIT_BAL | away      | Pittsburgh Steelers   |    14
+   2024 | 2024_19_PIT_BAL | home      | Baltimore Ravens      |    28
+   2024 | 2024_19_DEN_BUF | away      | Denver Broncos        |     7
+   2024 | 2024_19_DEN_BUF | home      | Buffalo Bills         |    31
+   2024 | 2024_19_GB_PHI  | away      | Green Bay Packers     |    10
+   2024 | 2024_19_GB_PHI  | home      | Philadelphia Eagles   |    22
+   2024 | 2024_19_WAS_TB  | away      | Washington Commanders |    23
+   2024 | 2024_19_WAS_TB  | home      | Tampa Bay Buccaneers  |    20
+   2024 | 2024_19_MIN_LA  | away      | Minnesota Vikings     |     9
+   2024 | 2024_20_HOU_KC  | away      | Houston Texans        |    14
+   2024 | 2024_20_HOU_KC  | home      | Kansas City Chiefs    |    23
+   2024 | 2024_20_WAS_DET | away      | Washington Commanders |    45
+   2024 | 2024_20_WAS_DET | home      | Detroit Lions         |    31
+   2024 | 2024_20_BAL_BUF | away      | Baltimore Ravens      |    25
+   2024 | 2024_20_BAL_BUF | home      | Buffalo Bills         |    27
+   2024 | 2024_20_LA_PHI  | home      | Philadelphia Eagles   |    28
+   2024 | 2024_21_BUF_KC  | away      | Buffalo Bills         |    29
+   2024 | 2024_21_BUF_KC  | home      | Kansas City Chiefs    |    32
+   2024 | 2024_21_WAS_PHI | away      | Washington Commanders |    23
+   2024 | 2024_21_WAS_PHI | home      | Philadelphia Eagles   |    55
+   2024 | 2024_22_KC_PHI  | away      | Kansas City Chiefs    |    22
+   2024 | 2024_22_KC_PHI  | home      | Philadelphia Eagles   |    40
+(551 rows)
+
+CREATE VIEW
+ season | team_code |       full_name       | games_played | wins 
+--------+-----------+-----------------------+--------------+------
+   2024 | PHI       | Philadelphia Eagles   |           21 |   18
+   2024 | KC        | Kansas City Chiefs    |           20 |   17
+   2024 | BUF       | Buffalo Bills         |           20 |   15
+   2024 | DET       | Detroit Lions         |           18 |   15
+   2024 | MIN       | Minnesota Vikings     |           18 |   14
+   2024 | WAS       | Washington Commanders |           20 |   14
+   2024 | BAL       | Baltimore Ravens      |           19 |   13
+   2024 | GB        | Green Bay Packers     |           18 |   11
+   2024 | HOU       | Houston Texans        |           19 |   11
+   2024 | LAC       | Los Angeles Chargers  |           18 |   11
+   2024 | DEN       | Denver Broncos        |           18 |   10
+   2024 | PIT       | Pittsburgh Steelers   |           18 |   10
+   2024 | SEA       | Seattle Seahawks      |           17 |   10
+   2024 | TB        | Tampa Bay Buccaneers  |           18 |   10
+   2024 | CIN       | Cincinnati Bengals    |           17 |    9
+   2024 | ARI       | Arizona Cardinals     |           17 |    8
+   2024 | ATL       | Atlanta Falcons       |           17 |    8
+   2024 | IND       | Indianapolis Colts    |           17 |    8
+   2024 | MIA       | Miami Dolphins        |           17 |    8
+   2024 | DAL       | Dallas Cowboys        |           17 |    7
+   2024 | SF        | San Francisco 49ers   |           17 |    6
+   2024 | CAR       | Carolina Panthers     |           17 |    5
+   2024 | CHI       | Chicago Bears         |           17 |    5
+   2024 | NO        | New Orleans Saints    |           17 |    5
+   2024 | NYJ       | New York Jets         |           17 |    5
+   2024 | JAX       | Jacksonville Jaguars  |           17 |    4
+   2024 | LV        | Las Vegas Raiders     |           17 |    4
+   2024 | NE        | New England Patriots  |           17 |    4
+   2024 | CLE       | Cleveland Browns      |           17 |    3
+   2024 | NYG       | New York Giants       |           17 |    3
+   2024 | TEN       | Tennessee Titans      |           17 |    3
+(31 rows)
+
+ season | team_code | players | total_receiving_yards 
+--------+-----------+---------+-----------------------
+   2025 | DET       |       2 |                   630
+   2025 | CIN       |       1 |                   603
+   2025 | MIN       |       1 |                   594
+   2025 | SF        |       2 |                   550
+   2025 | DAL       |       1 |                   495
+   2025 | MIA       |       1 |                   468
+   2025 | BUF       |       2 |                   412
+   2025 | KC        |       2 |                   323
+   2025 | ATL       |       1 |                   195
+   2025 | GB        |       1 |                   154
+   2025 | PHI       |       1 |                     0
+   2025 | BAL       |       1 |                     0
+(12 rows)
+

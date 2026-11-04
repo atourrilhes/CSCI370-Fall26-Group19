@@ -1,17 +1,16 @@
-version: '3.8'
-
 services:
-  sql-database:
-    image: ://microsoft.com
-    container_name: team_sql_project
+  postgres:
+    image: postgres:16
+    container_name: nfl_sql_project_postgres
     ports:
-      - "1433:1433"
+      - "${POSTGRES_PORT:-5432}:5432"
     environment:
-      - ACCEPT_EULA=Y
-      - MSSQL_SA_PASSWORD=YourStrongPassword123!
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in your shell or .env}
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in your shell or .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in your shell or .env}
+    working_dir: /workspace
     volumes:
-      - sql_data:/var/opt/mssql
-      - ./init-scripts:/docker-entrypoint-initdb.d # Optional: for initial schema/data scripts
-
+      - ./:/workspace:ro
+      - postgres_data:/var/lib/postgresql/data
 volumes:
-  sql_data:
+  postgres_data:
