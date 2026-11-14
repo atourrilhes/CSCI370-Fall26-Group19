@@ -1,5 +1,5 @@
 -- Uncomment the command below to delete all tables and data for hard reset
--- DROP SCHEMA IF EXISTS nfl CASCADE;
+DROP SCHEMA IF EXISTS nfl CASCADE;
 
 CREATE SCHEMA IF NOT EXISTS nfl;
 SET search_path TO nfl, public;

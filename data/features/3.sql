@@ -1,3 +1,4 @@
+--show before
 SELECT
     conname AS constraint_name,
     contype AS constraint_type,
@@ -5,11 +6,12 @@ SELECT
 FROM pg_constraint
 WHERE conrelid = 'nfl.player_season_stat'::regclass;
 
---schema constraint
+--add constraint
 ALTER TABLE nfl.player_season_stat
 ADD CONSTRAINT chk_games
 CHECK (games >= 0);
 
+--show after
 SELECT
     conname AS constraint_name,
     contype AS constraint_type,
@@ -17,6 +19,7 @@ SELECT
 FROM pg_constraint
 WHERE conrelid = 'nfl.player_season_stat'::regclass;
 
+--trigger new constraint
 UPDATE nfl.player_season_stat
 SET games = -1
 WHERE player_id = (
