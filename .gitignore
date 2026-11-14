@@ -8,3 +8,5 @@ pgdata/
 Thumbs.db
 .vscode/
 .venv/
+loader.log
+output.log
