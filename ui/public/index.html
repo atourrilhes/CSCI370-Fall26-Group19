@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NFL Query Studio</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="/" aria-label="NFL Query Studio home"><span class="brand-mark" aria-hidden="true">›_</span> Query Studio</a>
+      <span id="connection" class="connection" role="status"><span class="status-dot"></span><span>Connecting</span></span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <header class="intro">
+      <div class="intro-text">
+        <h1>Explore the NFL database</h1>
+        <p>Query game results, team records, rosters, and player stats with SQL.</p>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="panel sidebar" aria-labelledby="schema-title">
+        <div class="sidebar-heading">
+          <span class="section-icon" aria-hidden="true">▤</span>
+          <div><h2 id="schema-title">Schema explorer</h2><p id="schema-summary">nfl schema</p></div>
+        </div>
+        <div class="filter"><span aria-hidden="true">⌕</span><input id="table-filter" type="search" placeholder="Find a table…" aria-label="Find a table"></div>
+        <div class="schema-tree" id="schema-tree"><p class="sidebar-message">Loading tables…</p></div>
+      </aside>
+
+      <div class="main-column">
+        <section class="panel" aria-labelledby="editor-title">
+          <header class="panel-header editor-header">
+            <div class="panel-title"><span class="section-icon code-icon" aria-hidden="true">›_</span><h2 id="editor-title">SQL editor</h2></div>
+            <label class="sample-picker"><span class="sr-only">Sample queries</span><select id="sample"><option value="">Sample queries</option><option value="standings">2024 regular-season wins</option><option value="passing">Practice passing leaders</option><option value="receiving">Receiving yards by team</option><option value="roster">2025 roster by team</option></select></label>
+          </header>
+          <div class="editor">
+            <div id="line-numbers" class="line-numbers" aria-hidden="true"></div>
+            <div class="editor-input">
+              <pre id="highlight" aria-hidden="true"></pre>
+              <textarea id="sql" aria-label="SQL query" spellcheck="false" wrap="off" autocapitalize="off" autocomplete="off"></textarea>
+            </div>
+          </div>
+          <footer class="editor-footer">
+            <span class="editor-hint"><span class="status-dot"></span> Read-only PostgreSQL</span>
+            <div class="editor-actions"><kbd id="shortcut">Ctrl + Enter</kbd><button id="run" type="button" class="primary"><span aria-hidden="true">▶</span> Run query</button></div>
+          </footer>
+        </section>
+
+        <section class="panel results" aria-labelledby="results-title" aria-busy="false">
+          <header class="panel-header results-header">
+            <div class="panel-title"><span class="section-icon" aria-hidden="true">▦</span><h2 id="results-title">Query results</h2></div>
+            <div class="result-actions">
+              <div class="view-switch" role="group" aria-label="Result view">
+                <button type="button" data-view="table" aria-pressed="true">Table</button>
+                <button type="button" data-view="chart" aria-pressed="false">Chart</button>
+                <button type="button" data-view="json" aria-pressed="false">JSON</button>
+              </div>
+              <button type="button" id="download" class="secondary" disabled><span aria-hidden="true">↓</span> CSV</button>
+            </div>
+          </header>
+          <div id="result-content" class="result-content"></div>
+          <footer class="result-footer">
+            <p id="result-status" role="status">Waiting for a query</p>
+            <div id="pagination" class="pagination" aria-label="Result pages" hidden>
+              <button type="button" id="prev" aria-label="Previous page">‹</button><span id="page-label"></span><button type="button" id="next" aria-label="Next page">›</button>
+            </div>
+          </footer>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

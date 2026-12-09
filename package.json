@@ -1,0 +1,14 @@
+{
+  "name": "nfl-query-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.9" },
+  "scripts": {
+    "db:setup": "node --env-file-if-exists=.env --env-file-if-exists=.env.query ui/setup.mjs",
+    "start": "node --env-file-if-exists=.env --env-file-if-exists=.env.query ui/server.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.16.3"
+  }
+}

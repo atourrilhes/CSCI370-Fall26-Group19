@@ -59,6 +59,26 @@ docker compose exec -T postgres psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -f - 
 
 The schema script recreates only the `nfl` schema. The loader truncates and rebuilds project tables, so rerunning the setup does not duplicate rows. It uses client-side `psql \copy`, not server-side `COPY`.
 
+## NFL Query Studio
+
+The local browser UI runs one read-only `SELECT`, `WITH ... SELECT`, or `VALUES` query at a time. Browse tables and columns, load a preview or sample query, and run it with **Ctrl+Enter** (**⌘+Enter** on macOS). View results as a paginated table, a bar chart with selectable label and value columns, or JSON. Download the displayed result set as CSV.
+
+Use Node.js 22.9+ and a running PostgreSQL database with the NFL schema and data already loaded. The UI reads the existing `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, and `POSTGRES_PORT` settings from `.env` or the shell. Set `POSTGRES_HOST` if PostgreSQL runs on a host other than `127.0.0.1`. If a native PostgreSQL service already uses port 5432 and you're using Docker, choose a free `POSTGRES_PORT` in `.env` and run `docker compose up -d postgres` to apply it before setting up the UI.
+
+From the repository root, run:
+
+```sh
+npm ci
+npm run db:setup
+npm start
+```
+
+If you use Docker Compose, you can run `npm run db:setup -- --docker` for the setup step. It provisions the reader through PostgreSQL inside the container and verifies the reader connection over the published port.
+
+Open [NFL Query Studio](http://127.0.0.1:3000). Set `UI_PORT` if port 3000 is in use. Setup uses the configured PostgreSQL account to create and grant access to a dedicated reader login. Its generated credentials are stored in the Git-ignored `.env.query` file. Rerun setup after recreating the schema or adding tables or views.
+
+Queries time out after five seconds and results are capped at 1,000 rows. CSV and JSON include the full returned set, regardless of the current table page. JSON preserves PostgreSQL values as text or `null`, with column names listed in query order. Charts plot the first 40 rows with usable numeric values.
+
 ## Tables and relationships
 
 The 34 tables are: `raw_games`, `raw_practice_stats`, `raw_roster`, `raw_teams`, `conferences`, `divisions`, `teams`, `team_seasons`, `stadiums`, `officials`, `games`, `game_participants`, `game_scores`, `game_schedule`, `game_conditions`, `game_odds`, `game_references`, `game_personnel`, `player_directory`, `roster_entries`, `player_identifiers`, `player_physical`, `player_college`, `player_draft`, `player_media`, `player_status`, `roster_positions`, `practice_player_stats`, `passing_stats`, `rushing_stats`, `receiving_stats`, `player_opponents`, `player_team_seasons`, and `player_seasons`.
