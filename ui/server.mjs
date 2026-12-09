@@ -122,7 +122,13 @@ const server = createServer(async (request, response) => {
   }
 });
 
+const host = process.env.UI_HOST || '127.0.0.1';
 const port = Number(process.env.UI_PORT || 3000);
-server.listen(port, '127.0.0.1', () => {
-  console.log(`NFL Query Studio is running at http://127.0.0.1:${server.address().port}`);
+server.listen(port, host, () => {
+  const { address, family, port: listeningPort } = server.address();
+  const localHost = address === '0.0.0.0' ? '127.0.0.1' : family === 'IPv6' ? `[${address}]` : address;
+  console.log(`NFL Query Studio is running at http://${localHost}:${listeningPort}`);
+  if (address === '0.0.0.0') {
+    console.log(`On another device, open http://<this computer's LAN IP>:${listeningPort}`);
+  }
 });

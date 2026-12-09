@@ -13,12 +13,12 @@ The schema creates 34 tables. Four `raw_*` tables preserve the CSVs for repeatab
 
 ## Reproduce from a fresh clone
 
-```text
-git clone <repository-url>
+```sh
+git clone https://github.com/atourrilhes/370nflstats.git 370SQL
 cd 370SQL
 ```
 
-Prerequisites: PostgreSQL 14+ with `psql`, or Docker Desktop with `docker compose`. Keep the repository as the current directory because `\copy` uses repository-relative paths. No credentials are stored in this repository.
+Use Docker Desktop with `docker compose` or an existing PostgreSQL 14+ installation with `psql`. Install Node.js 22.9 or later to run the browser UI. Run the commands from the repository root because `\copy` uses repository-relative paths.
 
 ### Existing PostgreSQL installation
 
@@ -35,27 +35,31 @@ Windows PowerShell uses the same commands if PostgreSQL's `bin` directory is on 
 
 ### Docker Compose
 
-PowerShell (Windows):
+1. Start Docker Desktop. In the repository root, create a file named `.env` with these settings. Replace `choose-a-local-password` with your own password. If port 5432 is already in use on your computer, set `POSTGRES_PORT` to a free port such as 55432.
 
-```powershell
-$env:POSTGRES_DB = "nfl_project"
-$env:POSTGRES_USER = "postgres"
-$env:POSTGRES_PASSWORD = "choose-a-local-password"
-docker compose up -d
-docker compose exec -T postgres psql -U $env:POSTGRES_USER -d $env:POSTGRES_DB -f - < data/sql/01_schema.sql
-docker compose exec -T postgres psql -U $env:POSTGRES_USER -d $env:POSTGRES_DB -f - < data/sql/02_load_data.sql
-docker compose exec -T postgres psql -U $env:POSTGRES_USER -d $env:POSTGRES_DB -f - < data/sql/03_verify.sql
-```
+   ```dotenv
+   POSTGRES_DB=nfl_project
+   POSTGRES_USER=postgres
+   POSTGRES_PASSWORD=choose-a-local-password
+   POSTGRES_PORT=5432
+   ```
 
-macOS/Linux (bash/zsh):
+2. Start PostgreSQL and check that it is ready. These commands work in PowerShell, Bash, and Zsh.
 
-```bash
-export POSTGRES_DB=nfl_project POSTGRES_USER=postgres POSTGRES_PASSWORD='choose-a-local-password'
-docker compose up -d
-docker compose exec -T postgres psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -f - < data/sql/01_schema.sql
-docker compose exec -T postgres psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -f - < data/sql/02_load_data.sql
-docker compose exec -T postgres psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -f - < data/sql/03_verify.sql
-```
+   ```sh
+   docker compose up -d postgres
+   docker compose exec -T postgres pg_isready -h 127.0.0.1
+   ```
+
+   Repeat the readiness command if it reports `no response`. The port inside the container is 5432 even if you set a different `POSTGRES_PORT` on the host.
+
+3. Create the schema, load the CSVs, and verify the row counts. If you changed the database name or username in `.env`, use the same values here.
+
+   ```sh
+   docker compose exec -T postgres psql -U postgres -d nfl_project -v ON_ERROR_STOP=1 -f data/sql/01_schema.sql
+   docker compose exec -T postgres psql -U postgres -d nfl_project -v ON_ERROR_STOP=1 -f data/sql/02_load_data.sql
+   docker compose exec -T postgres psql -U postgres -d nfl_project -v ON_ERROR_STOP=1 -f data/sql/03_verify.sql
+   ```
 
 The schema script recreates only the `nfl` schema. The loader truncates and rebuilds project tables, so rerunning the setup does not duplicate rows. It uses client-side `psql \copy`, not server-side `COPY`.
 
@@ -63,9 +67,9 @@ The schema script recreates only the `nfl` schema. The loader truncates and rebu
 
 The local browser UI runs one read-only `SELECT`, `WITH ... SELECT`, or `VALUES` query at a time. Browse tables and columns, load a preview or sample query, and run it with **Ctrl+Enter** (**⌘+Enter** on macOS). View results as a paginated table, a bar chart with selectable label and value columns, or JSON. Download the displayed result set as CSV.
 
-Use Node.js 22.9+ and a running PostgreSQL database with the NFL schema and data already loaded. The UI reads the existing `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, and `POSTGRES_PORT` settings from `.env` or the shell. Set `POSTGRES_HOST` if PostgreSQL runs on a host other than `127.0.0.1`. If a native PostgreSQL service already uses port 5432 and you're using Docker, choose a free `POSTGRES_PORT` in `.env` and run `docker compose up -d postgres` to apply it before setting up the UI.
+### Start the UI on your computer
 
-From the repository root, run:
+After loading the database, run these commands from the repository root. Docker users should use `npm run db:setup -- --docker` in place of `npm run db:setup`.
 
 ```sh
 npm ci
@@ -73,9 +77,20 @@ npm run db:setup
 npm start
 ```
 
-If you use Docker Compose, you can run `npm run db:setup -- --docker` for the setup step. It provisions the reader through PostgreSQL inside the container and verifies the reader connection over the published port.
+If PowerShell blocks `npm.ps1`, use `npm.cmd` in place of `npm` in each command. Keep the terminal running and open [NFL Query Studio](http://127.0.0.1:3000) on the computer running `npm start`. If port 3000 is in use, set `UI_PORT` in `.env`, restart the UI, and use that port in your browser.
 
-Open [NFL Query Studio](http://127.0.0.1:3000). Set `UI_PORT` if port 3000 is in use. Setup uses the configured PostgreSQL account to create and grant access to a dedicated reader login. Its generated credentials are stored in the Git-ignored `.env.query` file. Rerun setup after recreating the schema or adding tables or views.
+If you use an existing PostgreSQL installation, set `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, and `POSTGRES_PORT` in `.env` or in your shell to match your database. The UI defaults to PostgreSQL on `127.0.0.1`. Set `POSTGRES_HOST` if your database is on another host.
+
+Database setup provisions a dedicated reader login and saves its generated credentials in the Git-ignored `.env.query` file. Rerun setup after recreating the schema or adding tables or views.
+
+### Open the UI from another device on the same network
+
+1. On the computer hosting the UI, add `UI_HOST=0.0.0.0` to `.env`. If the UI is already running, stop it with **Ctrl+C** and run `npm start` again.
+2. Connect both devices to the same trusted Wi-Fi or LAN. Find the host computer's LAN IPv4 address. On Windows, run `ipconfig` and look for the IPv4 address of the active Wi-Fi or Ethernet adapter. On macOS, check **System Settings → Network** for the active connection. On Linux, run `ip -4 addr`.
+3. On the other device, open `http://<host-ip>:3000` in a browser. For example, if your host's IP is `192.168.1.42`, open `http://192.168.1.42:3000`. Use your configured `UI_PORT` if you changed it. Only the host computer needs Node.js and the project files.
+4. If the page opens on the host but the other device cannot connect, allow Node.js or the UI's TCP port through the host firewall for the private network. The UI has no sign-in, so share it only on a trusted LAN and leave router port forwarding disabled.
+
+### Query results
 
 Queries time out after five seconds and results are capped at 1,000 rows. CSV and JSON include the full returned set, regardless of the current table page. JSON preserves PostgreSQL values as text or `null`, with column names listed in query order. Charts plot the first 40 rows with usable numeric values.
 
@@ -92,7 +107,7 @@ psql -U <user> -d nfl_project -f data/sql/03_verify.sql
 psql -U <user> -d nfl_project -f data/sql/04_assignment_queries.sql
 ```
 
-The verification file lists all tables, every column/type, and a count for every table. For Docker, use `docker compose exec -T postgres psql ... -f - < data/sql/<file>` as shown above. The UPDATE example is wrapped in `BEGIN ... ROLLBACK`, changes one practice row only temporarily, and restores it automatically. If a committed UPDATE is required, replace `ROLLBACK` with `COMMIT`, record the original value, and run an inverse UPDATE afterward.
+The verification file lists all tables, every column/type, and a count for every table. For Docker, use `docker compose exec -T postgres psql -U postgres -d nfl_project -f data/sql/04_assignment_queries.sql` for the assignment queries. The UPDATE example is wrapped in `BEGIN ... ROLLBACK`, changes one practice row only temporarily, and restores it automatically. If a committed UPDATE is required, replace `ROLLBACK` with `COMMIT`, record the original value, and run an inverse UPDATE afterward.
 
 ## pg_dump and pg_restore
 
