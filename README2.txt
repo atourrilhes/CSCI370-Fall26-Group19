@@ -1,7 +1,4 @@
 370 NFL STATS - QUICK SETUP
-
-I had chat generate this so setup should be faster for you guys with the new database
-
 ===========================
 
 1. Go to the repo root
